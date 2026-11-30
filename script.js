@@ -1,7 +1,9 @@
+alert("hii")
+
 document.addEventListener("DOMContentLoaded", () => {
   const e = document.querySelector(".product-slider.splide");
   if (e) {
-    const t = new Splide(".testimonial-4-slider.splide", {
+    const t = new Splide(".product-slider.splide", {
       type: "slide",
       perPage: 6,
       perMove: 1,
