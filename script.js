@@ -1,24 +1,44 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const e = document.querySelector(".product-slider.splide");
-  if (e) {
-    const t = new Splide(".product-slider.splide", {
-      type: "slide",
-      perPage: 6,
-      perMove: 1,
-      rewind: !0,
-      autoplay: !0,
-      autoHeight: !0,
-      gap: 24,
-      arrows: !0,
-      pagination: !1,
-      speed: 0,
-      drag: !1,
-      breakpoints: { 1024: { perPage: 2 }, 640: { perPage: 1 } },
-    });
-    (t.on("mounted move", () => {
-      const n = e.querySelector(".splide__track");
-      n && (n.style.height = n.offsetHeight + "px");
-    }),
-      t.mount());
+document.addEventListener("DOMContentLoaded", function () {
+  const slider = document.querySelector(".product-slider.splide");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  if (!slider || !prevBtn || !nextBtn || typeof Splide === "undefined") {
+    console.error("Slider, buttons, or Splide library not found.");
+    return;
   }
+
+  const splide = new Splide(slider, {
+    type: "slide",
+    gap: "24px",
+    arrows: false,
+    perPage: 6,
+    perMove: 1,
+    pagination: false,  
+  });
+
+  function updateArrows() {
+    const atStart = splide.index === 0;
+    const atEnd = splide.index >= splide.Components.Controller.getEnd();
+
+    prevBtn.classList.toggle("is-disabled", atStart);
+    nextBtn.classList.toggle("is-disabled", atEnd);
+
+    prevBtn.setAttribute("aria-disabled", String(atStart));
+    nextBtn.setAttribute("aria-disabled", String(atEnd));
+  }
+
+  prevBtn.addEventListener("click", () => {
+    if (splide.index > 0) splide.go("-1");
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (splide.index < splide.Components.Controller.getEnd()) {
+      splide.go("+1");
+    }
+  });
+
+  splide.on("mounted move", updateArrows);
+
+  splide.mount();
 });
